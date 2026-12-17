@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Water Quality IoT</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">
+            💧 AquaSense
+        </div>
+
+        <div class="nav-status">
+            <span id="statusIndicator"></span>
+            <span id="deviceStatus">ESP32 Offline</span>
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <div>
+                <p class="small-title">IoT WATER QUALITY MONITORING</p>
+
+                <h1>
+                    Smart Water
+                    <span>Quality Dashboard</span>
+                </h1>
+
+                <p class="description">
+                    Monitor pH, TDS, turbidity and temperature
+                    using real-time IoT sensors.
+                </p>
+            </div>
+
+        </section>
+
+
+<!-- USER INPUT SECTION -->
+<section class="input-section">
+    <h2>Enter Water Quality Values</h2>
+
+    <div class="input-grid">
+        <div>
+            <label for="phInput">pH Level</label>
+            <input type="number" id="phInput"
+                   min="0" max="14" step="0.01"
+                   placeholder="Enter pH value" required>
+        </div>
+
+        <div>
+            <label for="tdsInput">TDS (ppm)</label>
+            <input type="number" id="tdsInput"
+                   min="0" step="0.1"
+                   placeholder="Enter TDS value" required>
+        </div>
+
+        <div>
+            <label for="turbidityInput">Turbidity (NTU)</label>
+            <input type="number" id="turbidityInput"
+                   min="0" step="0.1"
+                   placeholder="Enter turbidity" required>
+        </div>
+
+        <div>
+            <label for="temperatureInput">Temperature (°C)</label>
+            <input type="number" id="temperatureInput"
+                   step="0.1"
+                   placeholder="Enter temperature" required>
+        </div>
+    </div>
+
+    <button type="button" onclick="updateWaterQuality()">
+        Update Water Quality
+    </button>
+</section>
+
+<!-- SENSOR CARDS SECTION -->
+<section class="sensor-grid">
+
+    <div class="sensor-card">
+        <div class="sensor-header">
+            <div class="sensor-icon">🧪</div>
+            <span>pH</span>
+        </div>
+        <div class="sensor-value">
+            <span id="phValue">--</span>
+        </div>
+        <p>pH Level</p>
+    </div>
+
+    <div class="sensor-card">
+        <div class="sensor-header">
+            <div class="sensor-icon">💧</div>
+            <span>TDS</span>
+        </div>
+        <div class="sensor-value">
+            <span id="tdsValue">--</span>
+            <small>ppm</small>
+        </div>
+        <p>Total Dissolved Solids</p>
+    </div>
+
+    <div class="sensor-card">
+        <div class="sensor-header">
+            <div class="sensor-icon">🌫️</div>
+            <span>Turbidity</span>
+        </div>
+        <div class="sensor-value">
+            <span id="turbidityValue">--</span>
+            <small>NTU</small>
+        </div>
+        <p>Water Clarity</p>
+    </div>
+
+    <div class="sensor-card">
+        <div class="sensor-header">
+            <div class="sensor-icon">🌡️</div>
+            <span>Temperature</span>
+        </div>
+        <div class="sensor-value">
+            <span id="temperatureValue">--</span>
+            <small>°C</small>
+        </div>
+        <p>Water Temperature</p>
+    </div>
+
+</section>
+
+        <!-- WATER QUALITY STATUS -->
+        <section class="quality-section">
+
+            <div class="section-title">
+                <h2>Water Quality Status</h2>
+
+                <span id="lastUpdated">
+                    Last Updated: Waiting...
+                </span>
+            </div>
+
+
+            <div id="qualityStatus" class="good">
+                🟢 GOOD TO DRINK
+            </div>
+
+        </section>
+
+
+        <!-- SYSTEM INFORMATION -->
+        <section class="system-section">
+
+            <h2>System Information</h2>
+
+            <div class="system-grid">
+
+                <div>
+                    <span>Device</span>
+                    <strong>ESP32</strong>
+                </div>
+
+                <div>
+                    <span>Connection</span>
+                    <strong id="connectionText">Offline</strong>
+                </div>
+
+                <div>
+                    <span>MQTT Broker</span>
+                    <strong>HiveMQ Cloud</strong>
+                </div>
+
+                <div>
+                    <span>Monitoring</span>
+                    <strong>Water Quality</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div>
+            💧 AquaSense Water Quality IoT
+        </div>
+
+        <p>
+            Smart Monitoring • IoT • MQTT
+        </p>
+
+    </footer>
+
+
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+
+</html>
